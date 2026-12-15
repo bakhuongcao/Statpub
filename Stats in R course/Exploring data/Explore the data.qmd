@@ -1,0 +1,121 @@
+---
+title: "Khám phá và mô tả tổng quan bộ dữ liệu trong R với package summarytools"
+format:
+  html:
+    toc: true
+    toc-depth: 3         
+execute:
+  eval: true
+  echo: true
+  warning: false
+  message: false
+---
+
+<div style="display: flex; align-items: center; margin-top: 2em; margin-bottom: 2em;">
+<div style="flex-shrink: 0;">
+</div>
+<div>
+<h2 style="color:#1e3a5f; margin:0;">Ba Khuong Cao</h2>
+<p style="color:#000000; margin:0.3em 0 0 0; font-size:0.9em;">caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl</p>
+</div>
+</div>
+
+::: callout-important
+## Nội dung chính
+
+## Khám phá và tìm hiểu bộ dữ liệu với package `summarytools` trong R
+
+Việc khám phá và tìm hiểu cấu trúc bộ dữ liệu (*data understanding*) là một bước quan trọng trước khi tiến hành các bước tiếp theo như làm sạch dữ liệu (*data cleaning*) và phân tích thống kê. Bước này giúp nhận diện đặc điểm của các biến, bước đầu đánh giá chất lượng dữ liệu và phát hiện những vấn đề tiềm ẩn cần xử lý trước khi phân tích.
+
+Để thực hiện điều này, package **`summarytools`** là một công cụ khá hữu ích để khám phá và mô tả tổng thể bộ dữ liệu.
+
+Một trong những hàm được rất hữu ích đó là:
+
+- **`dfSummary()`**: Cung cấp bảng tóm tắt thông tin chi tiết về các biến trong bộ dữ liệu.
+
+Ưu điểm nổi bật của hàm `dfSummary()` là khả năng cung cấp gần như toàn bộ những thông tin quan trọng về các biến chỉ với một câu lệnh. Có thể xem kết quả đầu ra như một dạng *từ điển dữ liệu (data dictionary)*, giúp hệ thống hóa thông tin về từng biến, bao gồm: tên biến, kiểu dữ liệu, nhãn biến (nếu có), các giá trị quan sát, thống kê mô tả và số lượng, tỷ lệ giá trị thiếu (*missing values*), cùng nhiều thông tin hữu ích khác.
+
+Đây là công cụ hỗ trợ hiệu quả trong giai đoạn khám phá dữ liệu ban đầu, giúp đánh giá tổng quan cấu trúc và chất lượng bộ dữ liệu trước khi thực hiện các bước làm sạch và lựa chọn phương pháp phân tích thống kê phù hợp.
+
+Bên cạnh `dfSummary()`, package `summarytools` còn cung cấp một số hàm hữu ích khác:
+
+- **`freq()`**: Tạo bảng phân phối tần số cho các biến phân loại.
+- **`descr()`**: Cung cấp các thống kê mô tả cho các biến định lượng.
+- **`ctable()`**: Tạo bảng chéo (*cross-tabulation*) giữa hai biến phân loại, hỗ trợ trình bày tỷ lệ, ước tính Odds Ratio (OR), khoảng tin cậy (*Confidence Interval – CI*) và kết quả kiểm định thống kê.
+
+Ghi chú: Đối với các hàm này, một số package khác cũng cung cấp các chức năng tương tự và có phần ưu việt hơn trong một số trường hợp.
+
+:::
+
+
+::: callout-note
+## Các bước thực hiện
+
+1.  Cài đặt và nạp các gói (packages) cần thiết
+2.  Nạp bộ (Import) số liệu vào R
+3.  Sử dụng package `summarytools` để khám phá dữ liệu và thực hiện phân tích thống kê mô tả ban đầu.
+:::
+
+
+# 1. Cài đặt và nạp các gói (Packages)
+
+Phân tích này sử dụng các gói (package) sau:
+
+- `haven`: Dùng để đọc các file dữ liệu từ các phần mềm thống kê khác như Stata, SPSS, SAS.
+
+- `summarytools`: Dùng để khám phá và tóm tắt dữ liệu.
+
+```{r}
+#| message: false
+#| warning: false
+# Check whether pacman is available and install if needed
+options(repos = c(CRAN = "https://cloud.r-project.org"))
+if (!requireNamespace("pacman", quietly = TRUE)) install.packages("pacman")
+
+# Use pacman to install (if needed) and load the required packages
+pacman::p_load(haven, summarytools, dplyr)
+```
+
+# 2. Nạp bộ số liệu (`data`)
+
+Nạp bộ số liệu vào R bằng các lệnh sau:
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: true
+
+# Load the data
+bmi_data <- read_dta("..\\Exploring data\\bmi.dta")
+```
+
+# 3. Khám phá dữ liệu bằng `summarytools`
+
+Toàn bộ bộ số liệu có thể được tóm tắt chi tiết với các thông tin như loại biến, nhãn biến, giá trị, phân tích mô tả, missing, v.v.
+```{r}
+#| message: false
+#| warning: false
+#| echo: true
+#| results: hide
+dfSummary(bmi_data)
+# Use view() to open the summary in a separate window
+view(dfSummary(bmi_data))
+```
+Do bộ số liệu ban đầu có khá nhiều biên số, do đó một bộ số liệu nhỏ hơn sẽ được sử dụng để minh họa.
+```{r}
+#| message: false
+#| warning: false
+#| echo: true
+bmi_data_subset <- bmi_data |>
+  dplyr::select(code,sex, age, bmi, weight, height, bmi, rbc)
+# Use view() to open the summary in a separate window
+dfSummary(bmi_data_subset)
+```
+# 4. Đọc kết quả mô tả các biến số trong bộ dữ liệu
+- Kết quả khám phá dữ liệu cho thấy bộ dữ liệu bao gồm 321 đối tượng nghiên cứu với 87 biến số (variables)
+- Nhìn chung, tất cả các biến (variables) đều có thông tin đầy đủ về loại biến, nhãn biến, giá trị và phân tích mô tả cơ bản.
+- Ví dụ:
+    - Biến giới tính (sex): Đây là biến phân loại/nhị phân (haven_labelled), có 2 mức giá trị (1=male, 2=female). Tổng số 321 và không có missing value. Ngoài ra còn có kết quả thống kê ban đầu về tần số và tỷ lệ phần trăm, và biểu đồ kèm theo.
+
+    - Tương tự như vậy, biến tuổi (age): Đây là biến định lượng (numeric). Ngoài các phân tích mô tả quen thuộc như trung bình (mean), độ lệch chuẩn(sd), giá trị nhỏ nhất (min), giá trị lớn nhất (max), trung vị (median) và khoảng tứ phân vị (IQR), histogram cũng được cung cấp để quan sát phân bố (distribution) dữ liệu.
+
