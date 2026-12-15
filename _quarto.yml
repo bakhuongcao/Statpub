@@ -15,9 +15,10 @@ project:
 website:
   title: "Statpub"
   navbar:
+    logo-href: https://bakhuongcao.github.io/Statpub/
     left:
       - text: Home
-        href: index.html
+        href: ../index.html
       - text: Statistics in Practice
         href: Statistics in practice.html
 
