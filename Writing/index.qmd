@@ -4,8 +4,8 @@ description: "Các bài viết hướng dẫn phân tích dữ liệu bằng R."
 listing:
   id: writing-list
   contents:
-    - "../Stats in R course/Exploring data/Explore the data.qmd"
-    - "../Stats in R course/Descriptive statistics.qmd"
+    - 1. "../Stats in R course/Exploring data/Explore the data.qmd"
+    - 2. "../Stats in R course/Descriptive statistics.qmd"
   sort: false
   type: default
   fields: [title, description]
