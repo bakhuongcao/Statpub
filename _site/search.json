@@ -2279,7 +2279,7 @@
     "href": "Stats in R course/Exploring data/Explore the data.html",
     "title": "Khám phá và mô tả tổng quan bộ dữ liệu trong R với package summarytools",
     "section": "",
-    "text": "caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl"
+    "text": "caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl\n← Back to writing list"
   },
   {
     "objectID": "Stats in R course/Exploring data/Explore the data.html#ưu-điểm-lớn-nhất-theo-kinh-nghiệm-của-tôi-đó-là-chỉ-bằng-một-câu-lệnh-chúng-ta-có-thể-có-gần-như-đầy-đủ-các-thông-tin-quan-trọng-của-tất-cả-các-biến-số-trong-bộ-số-liệu.-đây-gần-như-một-bộ-từ-điển-của-bộ-số-liệu-với-đầy-đủ-các-thông-tin-của-từng-biến-số-loại-biến-nhãn-biến-giá-trị-phân-tích-mô-tả-missing-v.v.",
@@ -2371,5 +2371,12 @@
     "title": "Curriculum Vitae",
     "section": "Languages",
     "text": "Languages\n\nEnglish: IELTS 7.0\nDutch: Basic\nVietnamese: Native"
+  },
+  {
+    "objectID": "Writing/index.html",
+    "href": "Writing/index.html",
+    "title": "Writing",
+    "section": "",
+    "text": "Khám phá và mô tả tổng quan bộ dữ liệu trong R với package summarytools\n\n\nExploring data with summarytools in R.\n\n\n\n\n\n\n\n\nNo matching items"
   }
 ]

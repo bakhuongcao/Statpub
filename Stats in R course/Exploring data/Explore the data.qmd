@@ -1,5 +1,6 @@
 ---
 title: "Khám phá và mô tả tổng quan bộ dữ liệu trong R với package summarytools"
+description: "Exploring data with summarytools in R."
 format:
   html:
     toc: true
@@ -19,6 +20,8 @@ execute:
 <p style="color:#000000; margin:0.3em 0 0 0; font-size:0.9em;">caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl</p>
 </div>
 </div>
+
+<p><a href="../../Writing/index.html">&larr; Back to writing list</a></p>
 
 ::: callout-important
 ## Nội dung chính

@@ -21,6 +21,8 @@
 !Stats in R course/Exploring data/Explore the data.qmd
 !/CV/
 !/CV/CV.qmd
+!/Writing/
+!/Writing/index.qmd
 
 # Assets referenced by index.html and _quarto.yml
 !assets/
@@ -51,6 +53,8 @@
 !_site/assets/icons/Anhthe2.jpg
 !_site/CV/
 !_site/CV/CV.html
+!_site/Writing/
+!_site/Writing/index.html
 !_site/assets/personals/
 !_site/assets/personals/Khuongcv.pdf
 

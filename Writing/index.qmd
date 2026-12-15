@@ -1,0 +1,9 @@
+---
+title: "Writing"
+listing:
+  id: writing-list
+  contents:
+    - "../Stats in R course/Exploring data/Explore the data.qmd"
+  type: default
+  fields: [title, description]
+---
