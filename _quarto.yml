@@ -3,6 +3,7 @@ project:
   output-dir: _site
   render:
     - "*.qmd"
+    - "CV/*.qmd"
     - "Stats in R course/**/*.qmd"
     - "!Stats in R course/**/*.Rmd"
     - "!Stats in R course/**/*.rmd"

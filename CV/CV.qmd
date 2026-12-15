@@ -1,0 +1,100 @@
+---
+title: "Curriculum Vitae"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+execute:
+  eval: false
+  echo: false
+  warning: false
+  message: false
+---
+
+<div style="display: flex; align-items: center; margin-top: 2em; margin-bottom: 2em;">
+<div style="flex-shrink: 0;">
+<img src="../assets/icons/Anhthe2.jpg" alt="Profile Image" style="width:120px; height:120px; border-radius:50%; object-fit:cover; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.2); margin-right: 1.5em;" />
+</div>
+<div>
+<h2 style="color:#1e3a5f; margin:0;">Ba Khuong Cao</h2>
+<p style="color:#4ade80; margin:0;">PhD Candidate in Health Sciences, University of Groningen, the Netherlands</p>
+<p style="color:#4ade80; margin:0;">Lecturer-Researcher, Thai Nguyen University of Medicine and Pharmacy, Vietnam</p>
+<p style="color:#94a3b8; margin:0.3em 0 0 0; font-size:0.9em;">caobakhuongytcc@gmail.com &bull; c.ba.khuong@umcg.nl</p>
+</div>
+</div>
+
+<div style="margin: 1em 0 2em 0;">
+<a href="../assets/personals/Khuongcv.pdf" download style="background:#111827; color:#fff; padding:0.5em 1em; text-decoration:none; font-weight:600;">Download PDF</a>
+</div>
+
+## Research Interests
+
+- Health Care Sciences & Services
+- Tropical Medicine
+- Medicine, Research & Experimental
+- Methodology of health services research and evaluation
+- Public health policy and management
+- Epidemiology
+- Economic evaluations
+
+## Education
+
+- **PhD Candidate in Health Sciences**, University of Groningen, the Netherlands (08/2023 – 08/2027)
+- **Master of Science in Tropical Medicine (Epidemiology)**, Mahidol University, Thailand (08/2017 – 08/2019)
+- **Medical Doctor in Preventive Medicine**, Thai Nguyen University of Medicine and Pharmacy, Vietnam (09/2009 – 08/2015)
+
+## Experience
+
+**Lecturer-Researcher**, Department of Epidemiology, Faculty of Public Health, Thai Nguyen University of Medicine and Pharmacy, Vietnam (2015 – present)
+
+- Teach epidemiological and research methodology to undergraduate medical students
+- Supervise medical students in conducting their epidemiological studies
+- Undertake collaborative research within and beyond the university
+- Participate in disease prevention campaigns (e.g., COVID-19 pandemic)
+
+**Concurrent Staff**, Postgraduate Office, Thai Nguyen University of Medicine and Pharmacy, Vietnam (2020 – 2023)
+
+- Coordinate residency training programs (internal medicine, pediatrics, surgery) and serve as liaison with other departments and affiliated hospitals at provincial and national levels
+- Verify data management and data analysis undertaken by resident doctors for their theses
+
+## Associations
+
+- ISPOR Groningen Chapter, Public Relations Officer
+
+## Publications
+
+### International peer-reviewed publications
+
+1. **Cao BK**, Nguyen TPL, Postma MJ, Nguyen PS, Duong CK, et al. Direct medical costs of respiratory infections in adults: A multicenter retrospective analysis in Thai Nguyen, Vietnam. *PLOS ONE*. 2026; 21(7): e0354461. https://doi.org/10.1371/journal.pone.0354461
+
+2. **Cao BK**, Nguyen TPL, Postma MJ, van der Schans J. Acceptance and willingness to pay for pneumococcal vaccination in Vietnam: insights into adult preferences and influencing factors. *Vaccine*. 2025; 67: 127884. doi: 10.1016/j.vaccine.2025.127884. PMID: 41129882.
+
+3. **Cao BK**, Hanifa RS, Nguyen TP, Postma MJ, van der Schans J. Economic evaluations of vaccines against respiratory infections in adults in Southeast Asia: A systematic review. *Hum Vaccin Immunother*. 2025; 21(1): 2528409. doi: 10.1080/21645515.2025.2528409. PMID: 40665593; PMCID: PMC12269661.
+
+4. Cao Ba K, Kaewkungwal J, Pacheun O, Nguyen Thi To U, Lawpoolsri S. Health Literacy Toward Zoonotic Diseases Among Livestock Farmers in Vietnam. *Environ Health Insights*. 2020; 14: 1178630220932540. doi: 10.1177/1178630220932540. PMCID: PMC7372606.
+
+### National peer-reviewed publications
+
+1. Lan Thi Phuong Nguyen, Dung Tien Nguyen, Hoang The Tran, Nam Minh Hoang, Hanh Thi Hong Hoa, Khuong Ba Cao, Manh Duc Than, Hoai Thu Nguyen, Huyen Thi Le, Pamela Wright. "Acceptance and willingness to pay for COVID-19 vaccines available in Vietnam: an online study during the fourth epidemic wave." *MedPharmRes*. 2022.
+
+2. Anh Thi Phuong Tran, Khuong Ba Cao, Vinh Hac Van. "Antibiotic usage among the elderly in Tan Loi commune, Dong Hy district, Thai Nguyen province, Vietnam." *MedPharmRes*. 2022; 6: 3.
+
+3. Bui Thi Thu Huong, Cao Ba Khuong, Tran Thi Mai. Relationship between the total bilirubin and degree of coronary artery disease at Thai Nguyen National Hospital. *Vietnam Medical Journal*. 2021; 1.
+
+## Conferences and Presentations
+
+- 14th European Congress on Tropical Medicine and International Health (2025)
+- Presentation: Economic evaluations of vaccines against respiratory infections in adults in Southeast Asia: A systematic review, 4th European Congress on Tropical Medicine and International Health (2025)
+
+## Skills and Tools
+
+- **Data analysis:** R, RStudio, SPSS, Stata, Atlas.ti
+- **Data collection and management:** Epidata, REDCap, MS Office
+- **Development and version control:** Git, VS Code
+- **Graphics and design:** Graphics, Photoshop, Illustrator
+
+## Languages
+
+- English: IELTS 7.0
+- Dutch: Basic
+- Vietnamese: Native

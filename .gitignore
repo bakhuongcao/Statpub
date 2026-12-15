@@ -19,6 +19,8 @@
 !Stats in R course/
 !Stats in R course/Exploring data/
 !Stats in R course/Exploring data/Explore the data.qmd
+!/CV/
+!/CV/CV.qmd
 
 # Assets referenced by index.html and _quarto.yml
 !assets/
@@ -47,6 +49,13 @@
 !_site/assets/
 !_site/assets/icons/
 !_site/assets/icons/Anhthe2.jpg
+!_site/CV/
+!_site/CV/CV.html
+!_site/assets/personals/
+!_site/assets/personals/Khuongcv.pdf
 
 # Libraries used only by unpublished pages
 _site/site_libs/quarto-diagram/
+
+/.quarto/
+**/*.quarto_ipynb
