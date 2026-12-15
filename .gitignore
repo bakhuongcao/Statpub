@@ -1,37 +1,52 @@
 
-# R / RStudio
-*.Rproj
-*.Rhistory
-*.RData
+# Allowlist: ignore everything by default, then re-include only the files
+# the site needs. Course material, raw data, and scratch files stay local.
+*
 
-# Quarto build artifacts
-.quarto/
-**/*.quarto_ipynb
-_site/index.html
+# Repo and site config
+!/.gitignore
+!/.nojekyll
+!/README.md
+!/.github/
+!/.github/copilot-instructions.md
+!/index.html
+!/_quarto.yml
 
-# Intermediate per-page render output (bundled into _site/ already)
-*_files/
+# Sources of published pages
+!/Descriptive statistics.qmd
+!/Statistics in practice.qmd
+!/Publications.qmd
+!Stats in R course/
+!Stats in R course/Exploring data/
+!Stats in R course/Exploring data/Explore the data.qmd
 
-# Source / authoring files not needed on the site
-*.qmd
-*.Rmd
-!README.md
-*.md
-*.doc
-*.docx
-*.sav
-*.csv
-*.rds
+# Assets referenced by index.html and _quarto.yml
+!assets/
+!assets/**
+!custom_css/
+!custom_css/style.css
+!script/
+!script/*.js
 
-# Unused asset folders (not referenced by index.html)
-fonts/
-js/
-css/
-components/
-resources/
+# Published site (Quarto render output)
+!_site/
+!_site/.nojekyll
+!_site/search.json
+!_site/Descriptive statistics.html
+!_site/Publications.html
+!_site/Statistics in practice.html
+!_site/Day_1.html
+!_site/Day_2.html
+!_site/Stats in R course/
+!_site/Stats in R course/Exploring data/
+!_site/Stats in R course/Exploring data/Explore the data.html
+!_site/site_libs/
+!_site/site_libs/**
+!_site/custom_css/
+!_site/custom_css/style.css
+!_site/assets/
+!_site/assets/icons/
+!_site/assets/icons/Anhthe2.jpg
 
-# Large data / course material folders
-Stats in R course/
-VN_map/
-
-/.quarto/
+# Libraries used only by unpublished pages
+_site/site_libs/quarto-diagram/
