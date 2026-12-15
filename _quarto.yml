@@ -15,8 +15,6 @@ website:
     left:
       - text: Home
         href: index.html
-      - text: Descriptive Statistics
-        href: Descriptive statistics.html
       - text: Statistics in Practice
         href: Statistics in practice.html
 

@@ -1,9 +1,14 @@
 ---
-title: "Writing"
+title: "Bài viết"
+description: "Các bài viết hướng dẫn phân tích dữ liệu bằng R."
 listing:
   id: writing-list
   contents:
     - "../Stats in R course/Exploring data/Explore the data.qmd"
+    - "../Stats in R course/Descriptive statistics.qmd"
+  sort: false
   type: default
   fields: [title, description]
 ---
+
+Tổng hợp các bài viết hướng dẫn phân tích dữ liệu bằng R. Bài được sắp xếp theo thứ tự học: bắt đầu từ khám phá dữ liệu, sau đó đến phân tích mô tả.

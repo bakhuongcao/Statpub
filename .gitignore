@@ -13,12 +13,12 @@
 !/_quarto.yml
 
 # Sources of published pages
-!/Descriptive statistics.qmd
 !/Statistics in practice.qmd
 !/Publications.qmd
 !Stats in R course/
 !Stats in R course/Exploring data/
 !Stats in R course/Exploring data/Explore the data.qmd
+!Stats in R course/Descriptive statistics.qmd
 !/CV/
 !/CV/CV.qmd
 !/Writing/
@@ -44,6 +44,7 @@
 !_site/Stats in R course/
 !_site/Stats in R course/Exploring data/
 !_site/Stats in R course/Exploring data/Explore the data.html
+!_site/Stats in R course/Descriptive statistics.html
 !_site/site_libs/
 !_site/site_libs/**
 !_site/custom_css/

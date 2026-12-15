@@ -1,5 +1,6 @@
 ---
 title: "Phân tích mô tả sử dụng R"
+description: "Phân tích mô tả bằng R: tóm tắt biến số và xuất bảng kết quả cho bài báo hoặc luận văn."
 format:
   html:
     toc: true
@@ -21,6 +22,8 @@ execute:
 <p style="color:#000000; margin:0.3em 0 0 0; font-size:0.9em;">caobakhuongytcc@gmail.com</p>
 </div>
 </div>
+
+<p><a href="../Writing/index.html">&larr; Quay lại danh sách bài viết</a></p>
 
 ::: callout-important
 ## Ưu điểm khi sử dụng R để phân tích mô tả

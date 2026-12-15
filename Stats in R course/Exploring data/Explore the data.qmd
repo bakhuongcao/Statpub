@@ -1,6 +1,6 @@
 ---
 title: "Khám phá và mô tả tổng quan bộ dữ liệu trong R với package summarytools"
-description: "Exploring data with summarytools in R."
+description: "Khám phá và tìm hiểu bộ dữ liệu bằng package summarytools trong R."
 format:
   html:
     toc: true
@@ -21,7 +21,7 @@ execute:
 </div>
 </div>
 
-<p><a href="../../Writing/index.html">&larr; Back to writing list</a></p>
+<p><a href="../../Writing/index.html">&larr; Quay lại danh sách bài viết</a></p>
 
 ::: callout-important
 ## Nội dung chính
