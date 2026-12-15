@@ -34,9 +34,18 @@
  }
 
 
-.bg{
+.bg, body{
   
     background-color: #2D3748;
+}
+
+/* White card around the whole Quarto content area (incl. the "On this page" TOC) so text stays readable over the dark background */
+#quarto-content {
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    margin: 2rem 1.5rem;
+    padding: 2rem 1rem;
 }
 
 

@@ -8,6 +8,9 @@ project:
     - "Stats in R course/**/*.qmd"
     - "!Stats in R course/**/*.Rmd"
     - "!Stats in R course/**/*.rmd"
+  resources:
+    - script/particles.js
+    - custom_css/style.css
 
 website:
   title: "Statpub"
@@ -21,9 +24,19 @@ website:
 format:
   html:
     css: custom_css/style.css
-    includes:
-      in-header: |
-        <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-      after-body: |
+    include-before-body:
+      text: |
+        <div id="particles-bg"></div>
+    include-after-body:
+      text: |
         <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-        <script src="script/particles.js"></script>
+        <script>
+          // Pages sit at different depths, so resolve the particles script from the stylesheet path.
+          (function () {
+            var css = document.querySelector('link[href$="custom_css/style.css"]');
+            if (!css) return;
+            var s = document.createElement('script');
+            s.src = css.getAttribute('href').replace(/custom_css\/style\.css$/, 'script/particles.js');
+            document.body.appendChild(s);
+          })();
+        </script>

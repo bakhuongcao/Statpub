@@ -49,6 +49,8 @@
 !_site/site_libs/**
 !_site/custom_css/
 !_site/custom_css/style.css
+!_site/script/
+!_site/script/particles.js
 !_site/assets/
 !_site/assets/icons/
 !_site/assets/icons/Anhthe2.jpg

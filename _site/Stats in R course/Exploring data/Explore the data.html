@@ -161,6 +161,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
+<div id="particles-bg"></div>
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -755,6 +756,17 @@ No   Variable           Label             Stats / Values            Freqs (% of 
   });
   </script>
 </div> <!-- /content -->
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script>
+  // Pages sit at different depths, so resolve the particles script from the stylesheet path.
+  (function () {
+    var css = document.querySelector('link[href$="custom_css/style.css"]');
+    if (!css) return;
+    var s = document.createElement('script');
+    s.src = css.getAttribute('href').replace(/custom_css\/style\.css$/, 'script/particles.js');
+    document.body.appendChild(s);
+  })();
+</script>
 
 
 
