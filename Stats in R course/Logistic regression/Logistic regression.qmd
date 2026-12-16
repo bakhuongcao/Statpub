@@ -34,13 +34,12 @@ Bài viết này chỉ mang tính minh họa cách thực hiện hồi quy logis
 ## Các phần trong bài
 
 1.  Cài đặt và nạp gói
-2.  Nạp và kiểm tra dữ liệu
-3.  Chuẩn bị dữ liệu
-4.  Thống kê mô tả theo tình trạng béo phì
-5.  Hồi quy logistic đơn biến
-6.  Hồi quy logistic đa biến và kiểm tra đa cộng tuyến
-7.  Bảng tổng hợp và xuất file Word
-8.  Cách diễn giải kết quả và hạn chế
+2.  Nạp (import) dữ liệu  
+3.  Thống kê mô tả theo outcome
+4.  Hồi quy logistic đơn biến
+5.  Hồi quy logistic đa biến và kiểm tra đa cộng tuyến
+6.  Bảng tổng hợp và xuất file Word
+7.  Một số lưu ý quan trọng
 :::
 
 ::: callout-note
@@ -160,9 +159,9 @@ var_labels <- list(
 
 
 
-# 3. Thống kê mô tả theo tình trạng béo phì
+# 3. Thống kê mô tả theo outcome
 
-Bảng mô tả đặc điểm của đối tượng nghiên cứu theo tình trạng béo phì. Các thống kê mô tả đối với biến liên tục sử dụng số lượng, trung bình và độ lệch chuẩn, với biến phân loại sử dụng số lượng và tỷ lệ theo cột (column percent).
+Bảng mô tả đặc điểm của đối tượng nghiên cứu theo outcome. Các thống kê mô tả đối với biến liên tục sử dụng số lượng, trung bình và độ lệch chuẩn, với biến phân loại sử dụng số lượng và tỷ lệ theo cột (column percent).
 
 ```{r}
 des_table_obes <- bmi |>
