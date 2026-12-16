@@ -1,0 +1,269 @@
+---
+title: "Mô hình hồi quy logistic đơn biến và đa biến sử dụng R"
+format:
+  html:
+    toc: true
+    toc-depth: 3         
+execute:
+  eval: true
+  echo: true
+  warning: false
+  message: false
+---
+
+<div style="display: flex; align-items: center; margin-top: 2em; margin-bottom: 2em;">
+<div style="flex-shrink: 0;">
+</div>
+<div>
+<h2 style="color:#1e3a5f; margin:0;">Ba Khuong Cao</h2>
+<p style="color:#000000; margin:0;">Bộ môn Dịch tễ học, Khoa Y tế Công cộng, Trường Đại học Y - Dược, ĐH Thái Nguyên.</p>
+<p style="color:#000000; margin:0;">Nghiên cứu sinh tại Đại học Groningen, Hà Lan.</p>
+<p style="color:#000000; margin:0.3em 0 0 0; font-size:0.9em;">caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl</p>
+</div>
+</div>
+
+
+::: callout-warning
+## Lưu ý
+
+Bài viết này chỉ mang tính minh họa cách thực hiện hồi quy logistic đơn biến và đa biến bằng R. Kết quả trong bài không nhằm mục đích kết luận khoa học hay đưa ra khuyến nghị lâm sàng.
+:::
+
+::: callout-tip
+## Các phần trong bài
+
+1.  Cài đặt và nạp gói
+2.  Nạp và kiểm tra dữ liệu
+3.  Chuẩn bị dữ liệu
+4.  Thống kê mô tả theo tình trạng béo phì
+5.  Hồi quy logistic đơn biến
+6.  Hồi quy logistic đa biến và kiểm tra đa cộng tuyến
+7.  Bảng tổng hợp và xuất file Word
+8.  Cách diễn giải kết quả và hạn chế
+:::
+
+::: callout-note
+## Mục tiêu
+                                 
+Xác định một số yếu tố liên quan đến tình trạng béo phì ở đối tượng nghiên cứu sử dụng hồi quy logistic đơn biến và đa biến.
+:::
+
+
+
+# 1. Cài đặt và nạp gói (Packages)
+
+Phân tích này sử dụng các gói sau: `haven` (đọc file Stata), `dplyr` (xử lý dữ liệu), `gtsummary` (bảng thống kê và hồi quy), `summarytools` (kiểm tra dữ liệu), `flextable` (xuất bảng Word) và `car` (kiểm tra đa cộng tuyến).
+
+```{r}
+#| message: false
+#| warning: false
+# Install (if needed) and load the required packages
+options(repos = c(CRAN = "https://cloud.r-project.org")) # Set CRAN repository for package installation
+if (!requireNamespace("pacman", quietly = TRUE)) install.packages("pacman") # Install pacman if not already installed
+
+pacman::p_load(haven, dplyr, gtsummary, summarytools, flextable, car) # Load required packages
+```
+
+# 2. Nạp bộ số liệu
+
+Nạp bộ số liệu vào R bằng `read_dta()`:
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+# Load the data
+data_path <- "D:\\bakhuongcao\\Statpub\\Stats in R course\\Logistic regression\\data\\bmi.dta"
+```
+
+```{r}
+# Load the data
+bmi <- read_dta(data_path) |>
+  dplyr::select(
+    weight, height, sex, age, socio,
+    tea, coffee, pepsi, smoke, meal, exercise
+  ) # Select relevant variables
+```
+
+Bộ số liệu `bmi.dta` (n = 321) gồm người trưởng thành với thông tin nhân khẩu học, thói quen ăn uống, lối sống và các chỉ số nhân trắc.
+```{r}
+# Inspect the structure of the dataset
+print(dfSummary(bmi, graph.magnif = 0.8), method = "render", headings = FALSE)
+```
+
+
+::: callout-note
+## Chú ý về các biến phân loại
+
+Các biến trong bộ số liệu được xuất từ Stata/SPSS nên có class `haven_labelled` (giá trị số kèm nhãn). Các biến phân loại cần chuyển thành `factor` để R hiểu đúng là biến nhóm, không phải biến số liên tục. Các biến phân loại này cần được chuyển sang `factor` trước khi phân tích.
+:::
+
+### Chuyển các biến phân loại sang `factor`
+
+Hàm `as_factor()` giữ nhãn giá trị từ file Stata và sắp xếp theo mã số. Mức đầu tiên (mã nhỏ nhất) là mức tham chiếu. Ví dụ, `sex` có mức tham chiếu là "male".
+
+```{r}
+cat_vars <- c("sex", "socio", "tea", "coffee", "pepsi", "smoke", "meal", "exercise") # List of categorical variables
+
+bmi <- bmi |>
+  mutate(across(all_of(cat_vars), as_factor)) # Convert categorical variables to factor
+
+sapply(bmi[cat_vars], levels) # Checking the levels of categorical variables
+```
+
+### Tạo biến outcome nhị phân
+Tính BMI từ cân nặng (kg) và chiều cao (m) tạo biến outcome nhị phân.
+
+```{r}
+# BMI = weight (kg) / height (m)^2
+bmi <- bmi |>
+  mutate(bmi_abs = weight / height^2)
+
+summary(bmi$bmi_abs) # Checking
+
+# Obesity outcome: 1 = obesity, 0 = Not obesity
+cutoff_obes <- 27.5 #Hypothetical cutoff for obesity
+
+# Create obesity outcome variable based on the cutoff as `factor` with levels "No" and "Yes"
+bmi <- bmi |>
+  mutate(obesity_yn = factor(as.integer(bmi_abs >= cutoff_obes),
+                             levels = c(0, 1),
+                             labels = c("No", "Yes")))
+
+table(bmi$obesity_yn) # For checking
+```
+
+
+### Tạo một số global objects để sử dụng trong các bảng và mô hình hồi quy
+
+Danh sách các biến độc lập sử dụng trong các bảng và mô hình hồi quy, giúp viết code ngắn gọn và tránh lặp lại các tên biến, nhãn biến nhiều lần.
+```{r}
+covariates <- c("sex", "age", "socio", "tea", "coffee", "pepsi", "smoke", "meal", "exercise") # List of independent variables for analysis
+```
+
+Nhãn biến dùng chung cho tất cả các bảng:
+
+```{r}
+var_labels <- list(
+  sex ~ "Gender",
+  age ~ "Age (years)",
+  socio ~ "Income level",
+  tea ~ "Tea",
+  coffee ~ "Coffee",
+  pepsi ~ "Soft drink",
+  smoke ~ "Smoking",
+  meal ~ "Eating habit",
+  exercise ~ "Exercise"
+)
+```
+
+
+
+# 3. Thống kê mô tả theo tình trạng béo phì
+
+Bảng mô tả đặc điểm của đối tượng nghiên cứu theo tình trạng béo phì. Các thống kê mô tả đối với biến liên tục sử dụng số lượng, trung bình và độ lệch chuẩn, với biến phân loại sử dụng số lượng và tỷ lệ theo cột (column percent).
+
+```{r}
+des_table_obes <- bmi |>
+  tbl_summary(
+    include = all_of(covariates), # Include all independent variables specified in `covariates`
+    by = obesity_yn, # Group the summary table by obesity status
+    type = list(age ~ "continuous2"), # Define age as continuous variable with mean and SD
+    statistic = age ~ c("{N_nonmiss}", "{mean} ({sd})"), # Define statistics for age: number of non-missing, mean and SD
+    percent = "column", # Display column percentages for categorical variables
+    digits = list(age ~ c(0, 2, 2), all_categorical() ~ c(0, 1)), # Define number of decimal places for age and categorical variables
+    label = var_labels, # Use the predefined variable labels for the table
+    missing = "no" # Do not display unknown/missing values in the table
+  ) |>
+  add_overall() |> # Add an overall column to the summary table
+  modify_header(label = "**Variables**") |> # Modify the header for the variable column
+  modify_spanning_header(c("stat_1", "stat_2") ~ "**Obesity**") |> # Add a spanning header for obesity status columns
+  bold_labels() # Bold the variable labels
+
+des_table_obes
+```
+
+# 4. Hồi quy logistic đơn biến
+
+Phân tích hồi quy logistic đơn biến. Các biến độc lập lần lượt được đưa vào mô hình với outcome `obesity_yn`.
+```{r}
+unlm_table_obes <- bmi |> 
+  tbl_uvregression(
+    method = glm, # IMPORTANT - Use generalized linear model for univariate regression
+    y = obesity_yn, # IMPORTANT - Dependent variable
+    include = all_of(covariates), # Include all independent variables specified in `covariates`
+    hide_n = TRUE, # Hide the number of observations in the table
+    method.args = list(family = binomial), # IMPORTANT - Specify the binomial family for logistic regression
+    exponentiate = TRUE, # IMPORTANT - Exponentiate the coefficients to get odds ratios
+    label = var_labels # Use the predefined variable labels for the table
+  ) |>
+  add_global_p() |> # Add global p-values for variables with more than 2 levels
+  bold_p(t = 0.05) # Bold p-values less than 0.05
+
+unlm_table_obes
+```
+
+# 5. Hồi quy logistic đa biến và kiểm tra đa cộng tuyến
+
+Mô hình đa biến đưa tất cả 9 biến độc lập vào cùng lúc. Cần lựa chọn phương pháp phù hợp (ví dụ: purposeful selection, backward elimination, forward selection, hoặc các phương pháp khác) để lựa chọn biến nếu muốn xây dựng mô hình tối ưu.
+
+```{r}
+multi_analysis_obes <- glm(
+  obesity_yn ~ sex + age + socio + tea + coffee + pepsi + smoke + meal + exercise, # Include all independent variables in the multivariate model
+  data = bmi, # Specify the dataset containing the variables
+  family = binomial # Specify the binomial family for logistic regression
+)
+
+mul_table_obes <- multi_analysis_obes |>
+  tbl_regression(
+    exponentiate = TRUE, # Exponentiate the coefficients to get odds ratios
+    label = var_labels # Use the predefined variable labels for the table
+  ) |>
+  add_global_p() |> # Add global p-values for variables with more than 2 levels
+  bold_labels() |> # Bold the variable labels
+  bold_p(t = 0.05) # Bold p-values less than 0.05
+
+mul_table_obes
+```
+
+Kiểm tra đa cộng tuyến bằng hệ số VIF. Các giá trị xung quanh 1 cho thấy không có đa cộng tuyến đáng kể. Các giá trị VIF lớn hơn 5 hoặc 10 thường cho thấy có hiện tượng đa cộng tuyến đáng quan tâm hoặc nghiêm trọng.
+```{r}
+car::vif(multi_analysis_obes)
+```
+
+# 6. Bảng tổng hợp và xuất file Word
+
+Ghép ba bảng (mô tả, đơn biến, đa biến) thành một bảng duy nhất:
+
+```{r}
+fancy_table_obes <- tbl_merge(
+  tbls = list(des_table_obes, unlm_table_obes, mul_table_obes),
+  tab_spanner = c("Obesity", "Univariate analysis", "Multivariate analysis")
+)
+
+fancy_table_obes
+```
+
+* **Xuất bảng ra file .docx giúp lưu kết quả phân tích và đưa vào báo cáo. Đồng thời, có thể hạn chế sai sót khi ghi chép thủ công.**
+```{r}
+
+fancy_table_obes |>
+  as_flex_table() |>
+  save_as_docx(path = "fancy_table_obes.docx")
+```
+
+# 7. Lưu ý quan trọng khi phân tích hồi quy logistic và diễn giải kết quả
+
+1. Cần kiểm tra các **giả định của mô hình hồi quy logistic** trước khi phân tích :
+    - Biến phụ thuộc/outcome là biến nhị phân (Binary outcome variable).
+    - Các quan sát độc lập với nhau (Independence of observations).
+    - Đảm bảo mối quan hệ tuyến tính giữa các biến độc lập liên tục và logit của xác suất xảy ra kết quả (Linearity of the logit).
+    - Không có hiện tượng đa cộng tuyến nghiêm trọng giữa các biến độc lập (No severe multicollinearity).
+    - Cỡ mẫu đủ lớn để thực hiện phân tích (Adequate sample size).
+    - Không có các quan sát ngoại lai có ảnh hưởng quá lớn đến kết quả mô hình (No highly influential outliers).
+  Ghi chú: Trong phân tích này không tiến hành kiểm tra chi tiết tất cả các giả định.
+2. Lựa chọn **phương pháp phù hợp để lựa chọn và đưa các biến độc lập vào mô hình**. Cần giải thích lý do chọn các biến này và kiểm tra các giả định liên quan.
+Trong phân tích này, tất cả các biến độc lập (quan tâm) đều được đưa vào mô hình đa biến cùng lúc, mà không có bước lựa chọn biến nào khác.
+Tùy vào câu hỏi nghiên cứu mà cần cân nhắc phương pháp phù hợp như: purposeful selection, backward elimination, forward selection, hoặc các phương pháp khác.
+3. Cần **xử lý missing** một cách phù hợp trước khi phân tích. Quyết định chỉ phân tích trên các complete cases hay loại bỏ các quan sát thiếu (missing) dữ liệu.
+4. **OR không nên được phiên giải như nguy cơ trong mọi trường hợp**. Đặc biệt trong các trường outcome có tỷ lệ hiện mắc cao, phổ biến. Trong những trường hợp này, OR có thể phóng đại mối liên quan thực sự giữa biến độc lập và outcome.
