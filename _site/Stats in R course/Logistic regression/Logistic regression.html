@@ -159,7 +159,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#tạo-biến-outcome-nhị-phân" id="toc-tạo-biến-outcome-nhị-phân" class="nav-link" data-scroll-target="#tạo-biến-outcome-nhị-phân">Tạo biến outcome nhị phân</a></li>
   <li><a href="#tạo-một-số-global-objects-để-sử-dụng-trong-các-bảng-và-mô-hình-hồi-quy" id="toc-tạo-một-số-global-objects-để-sử-dụng-trong-các-bảng-và-mô-hình-hồi-quy" class="nav-link" data-scroll-target="#tạo-một-số-global-objects-để-sử-dụng-trong-các-bảng-và-mô-hình-hồi-quy">Tạo một số global objects để sử dụng trong các bảng và mô hình hồi quy</a></li>
   </ul></li>
-  <li><a href="#thống-kê-mô-tả-theo-tình-trạng-béo-phì" id="toc-thống-kê-mô-tả-theo-tình-trạng-béo-phì" class="nav-link" data-scroll-target="#thống-kê-mô-tả-theo-tình-trạng-béo-phì">3. Thống kê mô tả theo tình trạng béo phì</a></li>
+  <li><a href="#thống-kê-mô-tả-theo-outcome" id="toc-thống-kê-mô-tả-theo-outcome" class="nav-link" data-scroll-target="#thống-kê-mô-tả-theo-outcome">3. Thống kê mô tả theo outcome</a></li>
   <li><a href="#hồi-quy-logistic-đơn-biến" id="toc-hồi-quy-logistic-đơn-biến" class="nav-link" data-scroll-target="#hồi-quy-logistic-đơn-biến">4. Hồi quy logistic đơn biến</a></li>
   <li><a href="#hồi-quy-logistic-đa-biến-và-kiểm-tra-đa-cộng-tuyến" id="toc-hồi-quy-logistic-đa-biến-và-kiểm-tra-đa-cộng-tuyến" class="nav-link" data-scroll-target="#hồi-quy-logistic-đa-biến-và-kiểm-tra-đa-cộng-tuyến">5. Hồi quy logistic đa biến và kiểm tra đa cộng tuyến</a></li>
   <li><a href="#bảng-tổng-hợp-và-xuất-file-word" id="toc-bảng-tổng-hợp-và-xuất-file-word" class="nav-link" data-scroll-target="#bảng-tổng-hợp-và-xuất-file-word">6. Bảng tổng hợp và xuất file Word</a></li>
@@ -224,7 +224,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>Bài viết này chỉ mang tính minh họa cách thực hiện hồi quy logistic đơn biến và đa biến bằng R. Kết quả trong bài không nhằm mục đích kết luận khoa học hay đưa ra khuyến nghị lâm sàng.</p>
+<p>Bài viết này nhằm minh họa cách thực hiện hồi quy logistic đơn biến và đa biến bằng R. Kết quả trong bài không nhằm mục đích kết luận khoa học hay đưa ra khuyến nghị lâm sàng.</p>
 </div>
 </div>
 <div class="callout callout-style-default callout-tip callout-titled">
@@ -239,13 +239,13 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 <div class="callout-body-container callout-body">
 <ol type="1">
 <li>Cài đặt và nạp gói</li>
-<li>Nạp và kiểm tra dữ liệu</li>
-<li>Chuẩn bị dữ liệu</li>
-<li>Thống kê mô tả theo tình trạng béo phì</li>
+<li>Nạp (import) dữ liệu<br>
+</li>
+<li>Thống kê mô tả theo outcome</li>
 <li>Hồi quy logistic đơn biến</li>
 <li>Hồi quy logistic đa biến và kiểm tra đa cộng tuyến</li>
 <li>Bảng tổng hợp và xuất file Word</li>
-<li>Cách diễn giải kết quả và hạn chế</li>
+<li>Một số lưu ý quan trọng</li>
 </ol>
 </div>
 </div>
@@ -336,7 +336,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tbody>
 </table></td>
 <td style="text-align: left; vertical-align: middle;">195 distinct values</td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAHwAAABaBAMAAACIxS+mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAAg0lEQVRYw+3XUQrAIAgGYK/QbrC8wbr/3WK5hwYK5mAQ/v+DT30gEklEuVOmHHWkeKLxduf6nUvXNcpZIPjW3HV1be7qARwcHBwcfFsui/KM8lFbZm4O0MfZ6gGcZLRhztMpcHBw8K9cee1XuNJDMl7nn/k6fw5l5jLAMJf62rDrodzpsupQL2PPUkwAAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAHwAAABaBAMAAACIxS+mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAAg0lEQVRYw+3XUQrAIAgGYK/QbrC8wbr/3WK5hwYK5mAQ/v+DT30gEklEuVOmHHWkeKLxduf6nUvXNcpZIPjW3HV1be7qARwcHBwcfFsui/KM8lFbZm4O0MfZ6gGcZLRhztMpcHBw8K9cee1XuNJDMl7nn/k6fw5l5jLAMJf62rDrodzpsupQL2PPUkwAAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">321 (100.0%)</td>
 <td style="text-align: center;">0 (0.0%)</td>
 </tr>
@@ -361,7 +361,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tbody>
 </table></td>
 <td style="text-align: left; vertical-align: middle;">61 distinct values</td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAHwAAABaBAMAAACIxS+mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAAgUlEQVRYw+3Xuw3AIAwEUFaADUI2iPffLYkpDIIEcJGPfFe4QHqiQSfjnO14SeT4sdR8pSMbODi4Hc6dsaj5OQhczfudfcv7TwAcHBwc/EkeuNb1PDPg4O/z0N4Thzkf/I+n9UzNSSY4uDVefW7meDr4Gs8qQcPb5oJHSXH7fJzt7C9Y/xvJ95UdAAAAAElFTkSuQmCC" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAHwAAABaBAMAAACIxS+mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAAgUlEQVRYw+3Xuw3AIAwEUFaADUI2iPffLYkpDIIEcJGPfFe4QHqiQSfjnO14SeT4sdR8pSMbODi4Hc6dsaj5OQhczfudfcv7TwAcHBwc/EkeuNb1PDPg4O/z0N4Thzkf/I+n9UzNSSY4uDVefW7meDr4Gs8qQcPb5oJHSXH7fJzt7C9Y/xvJ95UdAAAAAElFTkSuQmCC" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">321 (100.0%)</td>
 <td style="text-align: center;">0 (0.0%)</td>
 </tr>
@@ -395,7 +395,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tr>
 </tbody>
 </table></td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAGkAAAAsBAMAAACUOYvWAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAAPklEQVRIx2NgGL5ACQUIEgACUF3KxkjAaFTXqK5RXdh1kZe/CKmjpi4lkoACttAgCEZ1jeoaqbrIy1/DEQAAAPfu2l82l6cAAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAGkAAAAsBAMAAACUOYvWAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAAPklEQVRIx2NgGL5ACQUIEgACUF3KxkjAaFTXqK5RXdh1kZe/CKmjpi4lkoACttAgCEZ1jeoaqbrIy1/DEQAAAPfu2l82l6cAAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">321 (100.0%)</td>
 <td style="text-align: center;">0 (0.0%)</td>
 </tr>
@@ -420,7 +420,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tbody>
 </table></td>
 <td style="text-align: left; vertical-align: middle;">39 distinct values</td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAHwAAABaBAMAAACIxS+mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAAfklEQVRYw+3XPQ6AIAyGYa6gNxBuoPe/mwl0KEEibRyIvN/AAk/4GdoQwtrZOtljztGbf+NXzgz84SIWntqTjPGyr5snNcLhcDj8Iy7dzc41PB1cQfggj82bm3hqIBwOh8OX49JLvFwWTcT1L9PBqxk4HP43XipEVS7sCWvnBv7/gWwQkxzzAAAAAElFTkSuQmCC" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAHwAAABaBAMAAACIxS+mAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAAfklEQVRYw+3XPQ6AIAyGYa6gNxBuoPe/mwl0KEEibRyIvN/AAk/4GdoQwtrZOtljztGbf+NXzgz84SIWntqTjPGyr5snNcLhcDj8Iy7dzc41PB1cQfggj82bm3hqIBwOh8OX49JLvFwWTcT1L9PBqxk4HP43XipEVS7sCWvnBv7/gWwQkxzzAAAAAElFTkSuQmCC" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">321 (100.0%)</td>
 <td style="text-align: center;">0 (0.0%)</td>
 </tr>
@@ -481,7 +481,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tr>
 </tbody>
 </table></td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAADkAAABmBAMAAACD7iSUAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAAYklEQVRIx2NgGDigBAWCKEAAKqtsDAZGo7JDVRZ//ApiBcTJwkxWUsTjKmPjUdkhKos/filJOUSmKxSggO5mFDAqO5hk8ccgfVOOImZqRwKjskNJFn/8UpJyFEdlR7DsQAAA8eQKKbKI7j0AAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAADkAAABmBAMAAACD7iSUAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAAYklEQVRIx2NgGDigBAWCKEAAKqtsDAZGo7JDVRZ//ApiBcTJwkxWUsTjKmPjUdkhKos/filJOUSmKxSggO5mFDAqO5hk8ccgfVOOImZqRwKjskNJFn/8UpJyFEdlR7DsQAAA8eQKKbKI7j0AAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">314 (97.8%)</td>
 <td style="text-align: center;">7 (2.2%)</td>
 </tr>
@@ -524,7 +524,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tr>
 </tbody>
 </table></td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAE8AAAA/BAMAAABTOIh0AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAARElEQVRIx2NgGBpAiRBQgCpUNiYARhWOKqRcIdHpUZAQECBVIR5LURXi9ozRqMJRhdRSSHR6pH5WUBxVOKpwKCoc7AAAUQT7qbzGnEkAAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAE8AAAA/BAMAAABTOIh0AAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAARElEQVRIx2NgGBpAiRBQgCpUNiYARhWOKqRcIdHpUZAQECBVIR5LURXi9ozRqMJRhdRSSHR6pH5WUBxVOKpwKCoc7AAAUQT7qbzGnEkAAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">310 (96.6%)</td>
 <td style="text-align: center;">11 (3.4%)</td>
 </tr>
@@ -567,7 +567,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tr>
 </tbody>
 </table></td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAFkAAAA/BAMAAAB5iHnbAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAASElEQVRIx2NgGLpACSsQRAMCUNXKxliA0ajqUdWDVTVp6VuQKECeaiWigAI+X2KAUdWjqgeLatLSNy1zmuKo6lHVo6oZhi4AAF+gDfuamUigAAAAAElFTkSuQmCC" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAFkAAAA/BAMAAAB5iHnbAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAASElEQVRIx2NgGLpACSsQRAMCUNXKxliA0ajqUdWDVTVp6VuQKECeaiWigAI+X2KAUdWjqgeLatLSNy1zmuKo6lHVo6oZhi4AAF+gDfuamUigAAAAAElFTkSuQmCC" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">316 (98.4%)</td>
 <td style="text-align: center;">5 (1.6%)</td>
 </tr>
@@ -610,7 +610,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tr>
 </tbody>
 </table></td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAGgAAAA/BAMAAAD+uZDdAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAASklEQVRIx2NgGJ5ACQUoCuIHUE3KxshgVNOoplFNlOQnQZIAJZqUSAJYA4IAMBrVNKppxGgiKz/RL7sTKn9GNY1qGtVEY03DDQAAFOknw12rqf4AAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAGgAAAA/BAMAAAD+uZDdAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAASklEQVRIx2NgGJ5ACQUoCuIHUE3KxshgVNOoplFNlOQnQZIAJZqUSAJYA4IAMBrVNKppxGgiKz/RL7sTKn9GNY1qGtVEY03DDQAAFOknw12rqf4AAAAASUVORK5CYII=" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">315 (98.1%)</td>
 <td style="text-align: center;">6 (1.9%)</td>
 </tr>
@@ -653,7 +653,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tr>
 </tbody>
 </table></td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAHUAAAA/BAMAAAAs6ZqFAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAAVElEQVRIx+3TywkAIAwEUUvQDvx0oP33pgQbMAnk4Mz9QQhsSv/VFdVrx3oPi8X6Wct+i6LsYOWIprPyKywWG2Yt+31TfvZcrLZjTSwWG2gt+/2pDULWQC1LwEZRAAAAAElFTkSuQmCC" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAHUAAAA/BAMAAAAs6ZqFAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAAVElEQVRIx+3TywkAIAwEUUvQDvx0oP33pgQbMAnk4Mz9QQhsSv/VFdVrx3oPi8X6Wct+i6LsYOWIprPyKywWG2Yt+31TfvZcrLZjTSwWG2gt+/2pDULWQC1LwEZRAAAAAElFTkSuQmCC" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">315 (98.1%)</td>
 <td style="text-align: center;">6 (1.9%)</td>
 </tr>
@@ -696,7 +696,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tr>
 </tbody>
 </table></td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAF0AAAA/BAMAAABwY9mhAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAASUlEQVRIx2NgGPpAiUigAFWvbEwcGFU/qn4oqCc1/QsSCQTIVI/NbnzqsfjXaFT9qPqhqp7U9C9IJCBXveKo+lH1o+qJVj+UAQAWkhVJHZ0B5wAAAABJRU5ErkJggg==" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAF0AAAA/BAMAAABwY9mhAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAASUlEQVRIx2NgGPpAiUigAFWvbEwcGFU/qn4oqCc1/QsSCQTIVI/NbnzqsfjXaFT9qPqhqp7U9C9IJCBXveKo+lH1o+qJVj+UAQAWkhVJHZ0B5wAAAABJRU5ErkJggg==" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">315 (98.1%)</td>
 <td style="text-align: center;">6 (1.9%)</td>
 </tr>
@@ -739,7 +739,7 @@ caobakhuongytcc@gmail.com, c.ba.khuong@umcg.nl
 </tr>
 </tbody>
 </table></td>
-<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAFIAAAA/BAMAAACBaIIsAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMAAoHLTigAAAAQ0lEQVRIx2NgGDpAiTCAqlQ2JgSMRlWOqqSySuLTpyBhQLJKnHYqoqvE6aNRlaMqaaaS+PRJi9yhOKpyVOWwUDkUAABPSv+H0iEeawAAAABJRU5ErkJggg==" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
+<td style="text-align: left; vertical-align: middle; padding: 0; background-color: transparent;"><img src="data:image/png;base64,%20iVBORw0KGgoAAAANSUhEUgAAAFIAAAA/BAMAAACBaIIsAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAPUExURf////3+/aampvDw8P///7GHRIEAAAACdFJOUwAAdpPNOAAAAAFiS0dEAIgFHUgAAAAHdElNRQfqDBAMEzZJrQW1AAAAQ0lEQVRIx2NgGDpAiTCAqlQ2JgSMRlWOqqSySuLTpyBhQLJKnHYqoqvE6aNRlaMqaaaS+PRJi9yhOKpyVOWwUDkUAABPSv+H0iEeawAAAABJRU5ErkJggg==" class="img-fluid" style="border:none;background-color:transparent;padding:0;max-width:max-content;"></td>
 <td style="text-align: center;">311 (96.9%)</td>
 <td style="text-align: center;">10 (3.1%)</td>
 </tr>
@@ -853,9 +853,9 @@ $exercise
 </div>
 </section>
 </section>
-<section id="thống-kê-mô-tả-theo-tình-trạng-béo-phì" class="level1">
-<h1>3. Thống kê mô tả theo tình trạng béo phì</h1>
-<p>Bảng mô tả đặc điểm của đối tượng nghiên cứu theo tình trạng béo phì. Các thống kê mô tả đối với biến liên tục sử dụng số lượng, trung bình và độ lệch chuẩn, với biến phân loại sử dụng số lượng và tỷ lệ theo cột (column percent).</p>
+<section id="thống-kê-mô-tả-theo-outcome" class="level1">
+<h1>3. Thống kê mô tả theo outcome</h1>
+<p>Bảng mô tả đặc điểm của đối tượng nghiên cứu theo outcome. Các thống kê mô tả đối với biến liên tục sử dụng số lượng, trung bình và độ lệch chuẩn, với biến phân loại sử dụng số lượng và tỷ lệ theo cột (column percent).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>des_table_obes <span class="ot">&lt;-</span> bmi <span class="sc">|&gt;</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">tbl_summary</span>(</span>
@@ -875,23 +875,23 @@ $exercise
 <span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>des_table_obes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="aqdxczoajl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#aqdxczoajl table {
+<div id="dliflqayin" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#dliflqayin table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#aqdxczoajl thead, #aqdxczoajl tbody, #aqdxczoajl tfoot, #aqdxczoajl tr, #aqdxczoajl td, #aqdxczoajl th {
+#dliflqayin thead, #dliflqayin tbody, #dliflqayin tfoot, #dliflqayin tr, #dliflqayin td, #dliflqayin th {
   border-style: none;
 }
 
-#aqdxczoajl p {
+#dliflqayin p {
   margin: 0;
   padding: 0;
 }
 
-#aqdxczoajl .gt_table {
+#dliflqayin .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -917,12 +917,12 @@ $exercise
   border-left-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_caption {
+#dliflqayin .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#aqdxczoajl .gt_title {
+#dliflqayin .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -934,7 +934,7 @@ $exercise
   border-bottom-width: 0;
 }
 
-#aqdxczoajl .gt_subtitle {
+#dliflqayin .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -946,7 +946,7 @@ $exercise
   border-top-width: 0;
 }
 
-#aqdxczoajl .gt_heading {
+#dliflqayin .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -958,13 +958,13 @@ $exercise
   border-right-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_bottom_border {
+#dliflqayin .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_col_headings {
+#dliflqayin .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -979,7 +979,7 @@ $exercise
   border-right-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_col_heading {
+#dliflqayin .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -999,7 +999,7 @@ $exercise
   overflow-x: hidden;
 }
 
-#aqdxczoajl .gt_column_spanner_outer {
+#dliflqayin .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1011,15 +1011,15 @@ $exercise
   padding-right: 4px;
 }
 
-#aqdxczoajl .gt_column_spanner_outer:first-child {
+#dliflqayin .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#aqdxczoajl .gt_column_spanner_outer:last-child {
+#dliflqayin .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#aqdxczoajl .gt_column_spanner {
+#dliflqayin .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1031,11 +1031,11 @@ $exercise
   width: 100%;
 }
 
-#aqdxczoajl .gt_spanner_row {
+#dliflqayin .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#aqdxczoajl .gt_group_heading {
+#dliflqayin .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1061,7 +1061,7 @@ $exercise
   text-align: left;
 }
 
-#aqdxczoajl .gt_empty_group_heading {
+#dliflqayin .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1076,15 +1076,15 @@ $exercise
   vertical-align: middle;
 }
 
-#aqdxczoajl .gt_from_md > :first-child {
+#dliflqayin .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#aqdxczoajl .gt_from_md > :last-child {
+#dliflqayin .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#aqdxczoajl .gt_row {
+#dliflqayin .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1103,7 +1103,7 @@ $exercise
   overflow-x: hidden;
 }
 
-#aqdxczoajl .gt_stub {
+#dliflqayin .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1116,7 +1116,7 @@ $exercise
   padding-right: 5px;
 }
 
-#aqdxczoajl .gt_stub_row_group {
+#dliflqayin .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1130,15 +1130,15 @@ $exercise
   vertical-align: top;
 }
 
-#aqdxczoajl .gt_row_group_first td {
+#dliflqayin .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#aqdxczoajl .gt_row_group_first th {
+#dliflqayin .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#aqdxczoajl .gt_summary_row {
+#dliflqayin .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1148,16 +1148,16 @@ $exercise
   padding-right: 5px;
 }
 
-#aqdxczoajl .gt_first_summary_row {
+#dliflqayin .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_first_summary_row.thick {
+#dliflqayin .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#aqdxczoajl .gt_last_summary_row {
+#dliflqayin .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1167,7 +1167,7 @@ $exercise
   border-bottom-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_grand_summary_row {
+#dliflqayin .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1177,7 +1177,7 @@ $exercise
   padding-right: 5px;
 }
 
-#aqdxczoajl .gt_first_grand_summary_row {
+#dliflqayin .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1187,7 +1187,7 @@ $exercise
   border-top-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_last_grand_summary_row_top {
+#dliflqayin .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1197,11 +1197,11 @@ $exercise
   border-bottom-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_striped {
+#dliflqayin .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#aqdxczoajl .gt_table_body {
+#dliflqayin .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1210,7 +1210,7 @@ $exercise
   border-bottom-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_footnotes {
+#dliflqayin .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1224,7 +1224,7 @@ $exercise
   border-right-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_footnote {
+#dliflqayin .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1233,7 +1233,7 @@ $exercise
   padding-right: 5px;
 }
 
-#aqdxczoajl .gt_sourcenotes {
+#dliflqayin .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1247,7 +1247,7 @@ $exercise
   border-right-color: #D3D3D3;
 }
 
-#aqdxczoajl .gt_sourcenote {
+#dliflqayin .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1255,72 +1255,72 @@ $exercise
   padding-right: 5px;
 }
 
-#aqdxczoajl .gt_left {
+#dliflqayin .gt_left {
   text-align: left;
 }
 
-#aqdxczoajl .gt_center {
+#dliflqayin .gt_center {
   text-align: center;
 }
 
-#aqdxczoajl .gt_right {
+#dliflqayin .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#aqdxczoajl .gt_font_normal {
+#dliflqayin .gt_font_normal {
   font-weight: normal;
 }
 
-#aqdxczoajl .gt_font_bold {
+#dliflqayin .gt_font_bold {
   font-weight: bold;
 }
 
-#aqdxczoajl .gt_font_italic {
+#dliflqayin .gt_font_italic {
   font-style: italic;
 }
 
-#aqdxczoajl .gt_super {
+#dliflqayin .gt_super {
   font-size: 65%;
 }
 
-#aqdxczoajl .gt_footnote_marks {
+#dliflqayin .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#aqdxczoajl .gt_asterisk {
+#dliflqayin .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#aqdxczoajl .gt_indent_1 {
+#dliflqayin .gt_indent_1 {
   text-indent: 5px;
 }
 
-#aqdxczoajl .gt_indent_2 {
+#dliflqayin .gt_indent_2 {
   text-indent: 10px;
 }
 
-#aqdxczoajl .gt_indent_3 {
+#dliflqayin .gt_indent_3 {
   text-indent: 15px;
 }
 
-#aqdxczoajl .gt_indent_4 {
+#dliflqayin .gt_indent_4 {
   text-indent: 20px;
 }
 
-#aqdxczoajl .gt_indent_5 {
+#dliflqayin .gt_indent_5 {
   text-indent: 25px;
 }
 
-#aqdxczoajl .katex-display {
+#dliflqayin .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#aqdxczoajl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#dliflqayin div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -1623,23 +1623,23 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 <span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>unlm_table_obes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="icpehxjvyl" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#icpehxjvyl table {
+<div id="oilhrytjzs" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#oilhrytjzs table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#icpehxjvyl thead, #icpehxjvyl tbody, #icpehxjvyl tfoot, #icpehxjvyl tr, #icpehxjvyl td, #icpehxjvyl th {
+#oilhrytjzs thead, #oilhrytjzs tbody, #oilhrytjzs tfoot, #oilhrytjzs tr, #oilhrytjzs td, #oilhrytjzs th {
   border-style: none;
 }
 
-#icpehxjvyl p {
+#oilhrytjzs p {
   margin: 0;
   padding: 0;
 }
 
-#icpehxjvyl .gt_table {
+#oilhrytjzs .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -1665,12 +1665,12 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-left-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_caption {
+#oilhrytjzs .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#icpehxjvyl .gt_title {
+#oilhrytjzs .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -1682,7 +1682,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-bottom-width: 0;
 }
 
-#icpehxjvyl .gt_subtitle {
+#oilhrytjzs .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -1694,7 +1694,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-top-width: 0;
 }
 
-#icpehxjvyl .gt_heading {
+#oilhrytjzs .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -1706,13 +1706,13 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-right-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_bottom_border {
+#oilhrytjzs .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_col_headings {
+#oilhrytjzs .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1727,7 +1727,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-right-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_col_heading {
+#oilhrytjzs .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1747,7 +1747,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   overflow-x: hidden;
 }
 
-#icpehxjvyl .gt_column_spanner_outer {
+#oilhrytjzs .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1759,15 +1759,15 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 4px;
 }
 
-#icpehxjvyl .gt_column_spanner_outer:first-child {
+#oilhrytjzs .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#icpehxjvyl .gt_column_spanner_outer:last-child {
+#oilhrytjzs .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#icpehxjvyl .gt_column_spanner {
+#oilhrytjzs .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -1779,11 +1779,11 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   width: 100%;
 }
 
-#icpehxjvyl .gt_spanner_row {
+#oilhrytjzs .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#icpehxjvyl .gt_group_heading {
+#oilhrytjzs .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1809,7 +1809,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   text-align: left;
 }
 
-#icpehxjvyl .gt_empty_group_heading {
+#oilhrytjzs .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -1824,15 +1824,15 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   vertical-align: middle;
 }
 
-#icpehxjvyl .gt_from_md > :first-child {
+#oilhrytjzs .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#icpehxjvyl .gt_from_md > :last-child {
+#oilhrytjzs .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#icpehxjvyl .gt_row {
+#oilhrytjzs .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1851,7 +1851,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   overflow-x: hidden;
 }
 
-#icpehxjvyl .gt_stub {
+#oilhrytjzs .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1864,7 +1864,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#icpehxjvyl .gt_stub_row_group {
+#oilhrytjzs .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -1878,15 +1878,15 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   vertical-align: top;
 }
 
-#icpehxjvyl .gt_row_group_first td {
+#oilhrytjzs .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#icpehxjvyl .gt_row_group_first th {
+#oilhrytjzs .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#icpehxjvyl .gt_summary_row {
+#oilhrytjzs .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1896,16 +1896,16 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#icpehxjvyl .gt_first_summary_row {
+#oilhrytjzs .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_first_summary_row.thick {
+#oilhrytjzs .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#icpehxjvyl .gt_last_summary_row {
+#oilhrytjzs .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1915,7 +1915,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-bottom-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_grand_summary_row {
+#oilhrytjzs .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -1925,7 +1925,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#icpehxjvyl .gt_first_grand_summary_row {
+#oilhrytjzs .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1935,7 +1935,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-top-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_last_grand_summary_row_top {
+#oilhrytjzs .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -1945,11 +1945,11 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-bottom-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_striped {
+#oilhrytjzs .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#icpehxjvyl .gt_table_body {
+#oilhrytjzs .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -1958,7 +1958,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-bottom-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_footnotes {
+#oilhrytjzs .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1972,7 +1972,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-right-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_footnote {
+#oilhrytjzs .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -1981,7 +1981,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#icpehxjvyl .gt_sourcenotes {
+#oilhrytjzs .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -1995,7 +1995,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-right-color: #D3D3D3;
 }
 
-#icpehxjvyl .gt_sourcenote {
+#oilhrytjzs .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2003,72 +2003,72 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#icpehxjvyl .gt_left {
+#oilhrytjzs .gt_left {
   text-align: left;
 }
 
-#icpehxjvyl .gt_center {
+#oilhrytjzs .gt_center {
   text-align: center;
 }
 
-#icpehxjvyl .gt_right {
+#oilhrytjzs .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#icpehxjvyl .gt_font_normal {
+#oilhrytjzs .gt_font_normal {
   font-weight: normal;
 }
 
-#icpehxjvyl .gt_font_bold {
+#oilhrytjzs .gt_font_bold {
   font-weight: bold;
 }
 
-#icpehxjvyl .gt_font_italic {
+#oilhrytjzs .gt_font_italic {
   font-style: italic;
 }
 
-#icpehxjvyl .gt_super {
+#oilhrytjzs .gt_super {
   font-size: 65%;
 }
 
-#icpehxjvyl .gt_footnote_marks {
+#oilhrytjzs .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#icpehxjvyl .gt_asterisk {
+#oilhrytjzs .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#icpehxjvyl .gt_indent_1 {
+#oilhrytjzs .gt_indent_1 {
   text-indent: 5px;
 }
 
-#icpehxjvyl .gt_indent_2 {
+#oilhrytjzs .gt_indent_2 {
   text-indent: 10px;
 }
 
-#icpehxjvyl .gt_indent_3 {
+#oilhrytjzs .gt_indent_3 {
   text-indent: 15px;
 }
 
-#icpehxjvyl .gt_indent_4 {
+#oilhrytjzs .gt_indent_4 {
   text-indent: 20px;
 }
 
-#icpehxjvyl .gt_indent_5 {
+#oilhrytjzs .gt_indent_5 {
   text-indent: 25px;
 }
 
-#icpehxjvyl .katex-display {
+#oilhrytjzs .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#icpehxjvyl div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#oilhrytjzs div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -2325,23 +2325,23 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
 <span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a>mul_table_obes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="lairgeymzh" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#lairgeymzh table {
+<div id="spsfbunycm" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#spsfbunycm table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#lairgeymzh thead, #lairgeymzh tbody, #lairgeymzh tfoot, #lairgeymzh tr, #lairgeymzh td, #lairgeymzh th {
+#spsfbunycm thead, #spsfbunycm tbody, #spsfbunycm tfoot, #spsfbunycm tr, #spsfbunycm td, #spsfbunycm th {
   border-style: none;
 }
 
-#lairgeymzh p {
+#spsfbunycm p {
   margin: 0;
   padding: 0;
 }
 
-#lairgeymzh .gt_table {
+#spsfbunycm .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -2367,12 +2367,12 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-left-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_caption {
+#spsfbunycm .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#lairgeymzh .gt_title {
+#spsfbunycm .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -2384,7 +2384,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-bottom-width: 0;
 }
 
-#lairgeymzh .gt_subtitle {
+#spsfbunycm .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -2396,7 +2396,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-top-width: 0;
 }
 
-#lairgeymzh .gt_heading {
+#spsfbunycm .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -2408,13 +2408,13 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-right-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_bottom_border {
+#spsfbunycm .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_col_headings {
+#spsfbunycm .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2429,7 +2429,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-right-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_col_heading {
+#spsfbunycm .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2449,7 +2449,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   overflow-x: hidden;
 }
 
-#lairgeymzh .gt_column_spanner_outer {
+#spsfbunycm .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2461,15 +2461,15 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 4px;
 }
 
-#lairgeymzh .gt_column_spanner_outer:first-child {
+#spsfbunycm .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#lairgeymzh .gt_column_spanner_outer:last-child {
+#spsfbunycm .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#lairgeymzh .gt_column_spanner {
+#spsfbunycm .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -2481,11 +2481,11 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   width: 100%;
 }
 
-#lairgeymzh .gt_spanner_row {
+#spsfbunycm .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#lairgeymzh .gt_group_heading {
+#spsfbunycm .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2511,7 +2511,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   text-align: left;
 }
 
-#lairgeymzh .gt_empty_group_heading {
+#spsfbunycm .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -2526,15 +2526,15 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   vertical-align: middle;
 }
 
-#lairgeymzh .gt_from_md > :first-child {
+#spsfbunycm .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#lairgeymzh .gt_from_md > :last-child {
+#spsfbunycm .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#lairgeymzh .gt_row {
+#spsfbunycm .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2553,7 +2553,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   overflow-x: hidden;
 }
 
-#lairgeymzh .gt_stub {
+#spsfbunycm .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2566,7 +2566,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#lairgeymzh .gt_stub_row_group {
+#spsfbunycm .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -2580,15 +2580,15 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   vertical-align: top;
 }
 
-#lairgeymzh .gt_row_group_first td {
+#spsfbunycm .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#lairgeymzh .gt_row_group_first th {
+#spsfbunycm .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#lairgeymzh .gt_summary_row {
+#spsfbunycm .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2598,16 +2598,16 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#lairgeymzh .gt_first_summary_row {
+#spsfbunycm .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_first_summary_row.thick {
+#spsfbunycm .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#lairgeymzh .gt_last_summary_row {
+#spsfbunycm .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2617,7 +2617,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-bottom-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_grand_summary_row {
+#spsfbunycm .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -2627,7 +2627,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#lairgeymzh .gt_first_grand_summary_row {
+#spsfbunycm .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2637,7 +2637,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-top-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_last_grand_summary_row_top {
+#spsfbunycm .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -2647,11 +2647,11 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-bottom-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_striped {
+#spsfbunycm .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#lairgeymzh .gt_table_body {
+#spsfbunycm .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -2660,7 +2660,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-bottom-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_footnotes {
+#spsfbunycm .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2674,7 +2674,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-right-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_footnote {
+#spsfbunycm .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -2683,7 +2683,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#lairgeymzh .gt_sourcenotes {
+#spsfbunycm .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -2697,7 +2697,7 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   border-right-color: #D3D3D3;
 }
 
-#lairgeymzh .gt_sourcenote {
+#spsfbunycm .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -2705,72 +2705,72 @@ N = 166<span class="gt_footnote_marks" style="white-space:nowrap;font-style:ital
   padding-right: 5px;
 }
 
-#lairgeymzh .gt_left {
+#spsfbunycm .gt_left {
   text-align: left;
 }
 
-#lairgeymzh .gt_center {
+#spsfbunycm .gt_center {
   text-align: center;
 }
 
-#lairgeymzh .gt_right {
+#spsfbunycm .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#lairgeymzh .gt_font_normal {
+#spsfbunycm .gt_font_normal {
   font-weight: normal;
 }
 
-#lairgeymzh .gt_font_bold {
+#spsfbunycm .gt_font_bold {
   font-weight: bold;
 }
 
-#lairgeymzh .gt_font_italic {
+#spsfbunycm .gt_font_italic {
   font-style: italic;
 }
 
-#lairgeymzh .gt_super {
+#spsfbunycm .gt_super {
   font-size: 65%;
 }
 
-#lairgeymzh .gt_footnote_marks {
+#spsfbunycm .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#lairgeymzh .gt_asterisk {
+#spsfbunycm .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#lairgeymzh .gt_indent_1 {
+#spsfbunycm .gt_indent_1 {
   text-indent: 5px;
 }
 
-#lairgeymzh .gt_indent_2 {
+#spsfbunycm .gt_indent_2 {
   text-indent: 10px;
 }
 
-#lairgeymzh .gt_indent_3 {
+#spsfbunycm .gt_indent_3 {
   text-indent: 15px;
 }
 
-#lairgeymzh .gt_indent_4 {
+#spsfbunycm .gt_indent_4 {
   text-indent: 20px;
 }
 
-#lairgeymzh .gt_indent_5 {
+#spsfbunycm .gt_indent_5 {
   text-indent: 25px;
 }
 
-#lairgeymzh .katex-display {
+#spsfbunycm .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#lairgeymzh div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#spsfbunycm div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
@@ -3033,23 +3033,23 @@ exercise 1.089797  1        1.043933</code></pre>
 <span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>fancy_table_obes</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
-<div id="yenbpcwriy" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
-<style>#yenbpcwriy table {
+<div id="yqzbjccasq" style="padding-left:0px;padding-right:0px;padding-top:10px;padding-bottom:10px;overflow-x:auto;overflow-y:auto;width:auto;height:auto;">
+<style>#yqzbjccasq table {
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-#yenbpcwriy thead, #yenbpcwriy tbody, #yenbpcwriy tfoot, #yenbpcwriy tr, #yenbpcwriy td, #yenbpcwriy th {
+#yqzbjccasq thead, #yqzbjccasq tbody, #yqzbjccasq tfoot, #yqzbjccasq tr, #yqzbjccasq td, #yqzbjccasq th {
   border-style: none;
 }
 
-#yenbpcwriy p {
+#yqzbjccasq p {
   margin: 0;
   padding: 0;
 }
 
-#yenbpcwriy .gt_table {
+#yqzbjccasq .gt_table {
   display: table;
   border-collapse: collapse;
   line-height: normal;
@@ -3075,12 +3075,12 @@ exercise 1.089797  1        1.043933</code></pre>
   border-left-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_caption {
+#yqzbjccasq .gt_caption {
   padding-top: 4px;
   padding-bottom: 4px;
 }
 
-#yenbpcwriy .gt_title {
+#yqzbjccasq .gt_title {
   color: #333333;
   font-size: 125%;
   font-weight: initial;
@@ -3092,7 +3092,7 @@ exercise 1.089797  1        1.043933</code></pre>
   border-bottom-width: 0;
 }
 
-#yenbpcwriy .gt_subtitle {
+#yqzbjccasq .gt_subtitle {
   color: #333333;
   font-size: 85%;
   font-weight: initial;
@@ -3104,7 +3104,7 @@ exercise 1.089797  1        1.043933</code></pre>
   border-top-width: 0;
 }
 
-#yenbpcwriy .gt_heading {
+#yqzbjccasq .gt_heading {
   background-color: #FFFFFF;
   text-align: center;
   border-bottom-color: #FFFFFF;
@@ -3116,13 +3116,13 @@ exercise 1.089797  1        1.043933</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_bottom_border {
+#yqzbjccasq .gt_bottom_border {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_col_headings {
+#yqzbjccasq .gt_col_headings {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3137,7 +3137,7 @@ exercise 1.089797  1        1.043933</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_col_heading {
+#yqzbjccasq .gt_col_heading {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3157,7 +3157,7 @@ exercise 1.089797  1        1.043933</code></pre>
   overflow-x: hidden;
 }
 
-#yenbpcwriy .gt_column_spanner_outer {
+#yqzbjccasq .gt_column_spanner_outer {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3169,15 +3169,15 @@ exercise 1.089797  1        1.043933</code></pre>
   padding-right: 4px;
 }
 
-#yenbpcwriy .gt_column_spanner_outer:first-child {
+#yqzbjccasq .gt_column_spanner_outer:first-child {
   padding-left: 0;
 }
 
-#yenbpcwriy .gt_column_spanner_outer:last-child {
+#yqzbjccasq .gt_column_spanner_outer:last-child {
   padding-right: 0;
 }
 
-#yenbpcwriy .gt_column_spanner {
+#yqzbjccasq .gt_column_spanner {
   border-bottom-style: solid;
   border-bottom-width: 2px;
   border-bottom-color: #D3D3D3;
@@ -3189,11 +3189,11 @@ exercise 1.089797  1        1.043933</code></pre>
   width: 100%;
 }
 
-#yenbpcwriy .gt_spanner_row {
+#yqzbjccasq .gt_spanner_row {
   border-bottom-style: hidden;
 }
 
-#yenbpcwriy .gt_group_heading {
+#yqzbjccasq .gt_group_heading {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3219,7 +3219,7 @@ exercise 1.089797  1        1.043933</code></pre>
   text-align: left;
 }
 
-#yenbpcwriy .gt_empty_group_heading {
+#yqzbjccasq .gt_empty_group_heading {
   padding: 0.5px;
   color: #333333;
   background-color: #FFFFFF;
@@ -3234,15 +3234,15 @@ exercise 1.089797  1        1.043933</code></pre>
   vertical-align: middle;
 }
 
-#yenbpcwriy .gt_from_md > :first-child {
+#yqzbjccasq .gt_from_md > :first-child {
   margin-top: 0;
 }
 
-#yenbpcwriy .gt_from_md > :last-child {
+#yqzbjccasq .gt_from_md > :last-child {
   margin-bottom: 0;
 }
 
-#yenbpcwriy .gt_row {
+#yqzbjccasq .gt_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3261,7 +3261,7 @@ exercise 1.089797  1        1.043933</code></pre>
   overflow-x: hidden;
 }
 
-#yenbpcwriy .gt_stub {
+#yqzbjccasq .gt_stub {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3274,7 +3274,7 @@ exercise 1.089797  1        1.043933</code></pre>
   padding-right: 5px;
 }
 
-#yenbpcwriy .gt_stub_row_group {
+#yqzbjccasq .gt_stub_row_group {
   color: #333333;
   background-color: #FFFFFF;
   font-size: 100%;
@@ -3288,15 +3288,15 @@ exercise 1.089797  1        1.043933</code></pre>
   vertical-align: top;
 }
 
-#yenbpcwriy .gt_row_group_first td {
+#yqzbjccasq .gt_row_group_first td {
   border-top-width: 2px;
 }
 
-#yenbpcwriy .gt_row_group_first th {
+#yqzbjccasq .gt_row_group_first th {
   border-top-width: 2px;
 }
 
-#yenbpcwriy .gt_summary_row {
+#yqzbjccasq .gt_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3306,16 +3306,16 @@ exercise 1.089797  1        1.043933</code></pre>
   padding-right: 5px;
 }
 
-#yenbpcwriy .gt_first_summary_row {
+#yqzbjccasq .gt_first_summary_row {
   border-top-style: solid;
   border-top-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_first_summary_row.thick {
+#yqzbjccasq .gt_first_summary_row.thick {
   border-top-width: 2px;
 }
 
-#yenbpcwriy .gt_last_summary_row {
+#yqzbjccasq .gt_last_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3325,7 +3325,7 @@ exercise 1.089797  1        1.043933</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_grand_summary_row {
+#yqzbjccasq .gt_grand_summary_row {
   color: #333333;
   background-color: #FFFFFF;
   text-transform: inherit;
@@ -3335,7 +3335,7 @@ exercise 1.089797  1        1.043933</code></pre>
   padding-right: 5px;
 }
 
-#yenbpcwriy .gt_first_grand_summary_row {
+#yqzbjccasq .gt_first_grand_summary_row {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3345,7 +3345,7 @@ exercise 1.089797  1        1.043933</code></pre>
   border-top-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_last_grand_summary_row_top {
+#yqzbjccasq .gt_last_grand_summary_row_top {
   padding-top: 8px;
   padding-bottom: 8px;
   padding-left: 5px;
@@ -3355,11 +3355,11 @@ exercise 1.089797  1        1.043933</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_striped {
+#yqzbjccasq .gt_striped {
   background-color: rgba(128, 128, 128, 0.05);
 }
 
-#yenbpcwriy .gt_table_body {
+#yqzbjccasq .gt_table_body {
   border-top-style: solid;
   border-top-width: 2px;
   border-top-color: #D3D3D3;
@@ -3368,7 +3368,7 @@ exercise 1.089797  1        1.043933</code></pre>
   border-bottom-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_footnotes {
+#yqzbjccasq .gt_footnotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3382,7 +3382,7 @@ exercise 1.089797  1        1.043933</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_footnote {
+#yqzbjccasq .gt_footnote {
   margin: 0px;
   font-size: 90%;
   padding-top: 4px;
@@ -3391,7 +3391,7 @@ exercise 1.089797  1        1.043933</code></pre>
   padding-right: 5px;
 }
 
-#yenbpcwriy .gt_sourcenotes {
+#yqzbjccasq .gt_sourcenotes {
   color: #333333;
   background-color: #FFFFFF;
   border-bottom-style: none;
@@ -3405,7 +3405,7 @@ exercise 1.089797  1        1.043933</code></pre>
   border-right-color: #D3D3D3;
 }
 
-#yenbpcwriy .gt_sourcenote {
+#yqzbjccasq .gt_sourcenote {
   font-size: 90%;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -3413,72 +3413,72 @@ exercise 1.089797  1        1.043933</code></pre>
   padding-right: 5px;
 }
 
-#yenbpcwriy .gt_left {
+#yqzbjccasq .gt_left {
   text-align: left;
 }
 
-#yenbpcwriy .gt_center {
+#yqzbjccasq .gt_center {
   text-align: center;
 }
 
-#yenbpcwriy .gt_right {
+#yqzbjccasq .gt_right {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-#yenbpcwriy .gt_font_normal {
+#yqzbjccasq .gt_font_normal {
   font-weight: normal;
 }
 
-#yenbpcwriy .gt_font_bold {
+#yqzbjccasq .gt_font_bold {
   font-weight: bold;
 }
 
-#yenbpcwriy .gt_font_italic {
+#yqzbjccasq .gt_font_italic {
   font-style: italic;
 }
 
-#yenbpcwriy .gt_super {
+#yqzbjccasq .gt_super {
   font-size: 65%;
 }
 
-#yenbpcwriy .gt_footnote_marks {
+#yqzbjccasq .gt_footnote_marks {
   font-size: 75%;
   vertical-align: 0.4em;
   position: initial;
 }
 
-#yenbpcwriy .gt_asterisk {
+#yqzbjccasq .gt_asterisk {
   font-size: 100%;
   vertical-align: 0;
 }
 
-#yenbpcwriy .gt_indent_1 {
+#yqzbjccasq .gt_indent_1 {
   text-indent: 5px;
 }
 
-#yenbpcwriy .gt_indent_2 {
+#yqzbjccasq .gt_indent_2 {
   text-indent: 10px;
 }
 
-#yenbpcwriy .gt_indent_3 {
+#yqzbjccasq .gt_indent_3 {
   text-indent: 15px;
 }
 
-#yenbpcwriy .gt_indent_4 {
+#yqzbjccasq .gt_indent_4 {
   text-indent: 20px;
 }
 
-#yenbpcwriy .gt_indent_5 {
+#yqzbjccasq .gt_indent_5 {
   text-indent: 25px;
 }
 
-#yenbpcwriy .katex-display {
+#yqzbjccasq .katex-display {
   display: inline-flex !important;
   margin-bottom: 0.75em !important;
 }
 
-#yenbpcwriy div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
+#yqzbjccasq div.Reactable > div.rt-table > div.rt-thead > div.rt-tr.rt-tr-group-header > div.rt-th-group:after {
   height: 0px !important;
 }
 </style>
