@@ -27,7 +27,7 @@ execute:
 ::: callout-warning
 ## Lưu ý
 
-Bài viết này chỉ mang tính minh họa cách thực hiện hồi quy logistic đơn biến và đa biến bằng R. Kết quả trong bài không nhằm mục đích kết luận khoa học hay đưa ra khuyến nghị lâm sàng.
+Bài viết này nhằm minh họa cách thực hiện hồi quy logistic đơn biến và đa biến bằng R. Kết quả trong bài không nhằm mục đích kết luận khoa học hay đưa ra khuyến nghị lâm sàng.
 :::
 
 ::: callout-tip
