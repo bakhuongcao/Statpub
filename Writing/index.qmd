@@ -1,14 +1,15 @@
 ---
 title: "Bài viết"
-description: "Các bài viết hướng dẫn phân tích dữ liệu bằng R."
-listing:
-  id: writing-list
-  contents:
-    - "../Stats in R course/Exploring data/Explore the data.qmd"
-    - "../Stats in R course/Descriptive statistics.qmd"
-  sort: false
-  type: default
-  fields: [title, description]
+description: "Tổng hợp một số bài viết hướng dẫn phân tích dữ liệu bằng R"
 ---
 
-Tổng hợp các bài viết hướng dẫn phân tích dữ liệu bằng R.
+Tổng hợp một số bài viết hướng dẫn phân tích dữ liệu bằng R.
+
+1. [Khám phá và mô tả tổng quan bộ dữ liệu trong R với package summarytools](<../Stats in R course/Exploring data/Explore the data.qmd>)
+   Khám phá và tìm hiểu bộ dữ liệu bằng package summarytools trong R.
+
+2. [Phân tích mô tả sử dụng R](<../Stats in R course/Descriptive statistics.qmd>)
+   Phân tích mô tả bằng R và xuất bảng kết quả cho bài báo hoặc luận văn.
+
+3. [Mô hình hồi quy logistic đơn biến và đa biến sử dụng R](<../Stats in R course/Logistic regression/Logistic regression.qmd>)
+

@@ -1,5 +1,6 @@
 ---
 title: "Mô hình hồi quy logistic đơn biến và đa biến sử dụng R"
+description: "Hồi quy logistic đơn biến và đa biến bằng R"
 format:
   html:
     toc: true
